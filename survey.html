@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report: Aug 2024 - Engagement Check In - Culture Amp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#582C6E',
+                        secondary: '#7C3AED',
+                        accent: '#10B981',
+                        danger: '#EF4444',
+                        warning: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-6">
+                    <h1 class="text-xl font-bold">C Culture Amp</h1>
+                    <nav class="flex items-center space-x-4 text-sm">
+                        <a href="#" class="hover:text-gray-200">Home</a>
+                        <a href="#" class="hover:text-gray-200 flex items-center">
+                            Feedback
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <a href="#" class="hover:text-gray-200 flex items-center">
+                            1-on-1s
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <a href="#" class="hover:text-gray-200 flex items-center">
+                            Action plans
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <a href="#" class="hover:text-gray-200 flex items-center">
+                            Development
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <a href="#" class="hover:text-gray-200 flex items-center">
+                            Performance
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <a href="#" class="hover:text-gray-200 flex items-center">
+                            Analytics
+                            <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <script>
+                        // Show gear and chat icons
+                        document.write(`
+                            <i class="fas fa-cog text-gray-300 hover:text-white cursor-pointer"></i>
+                            <i class="fas fa-comments text-gray-300 hover:text-white cursor-pointer"></i>
+                        `);
+                    </script>
+                    <script>
+                        // Show user avatar
+                        document.write(`
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-primary font-bold text-sm">
+                                MH
+                            </div>
+                        `);
+                    </script>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Report Header -->
+    <div class="bg-secondary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30">
+                        <i class="fas fa-arrow-left text-sm"></i>
+                    </a>
+                    <h2 class="text-xl font-bold">Report: Aug 2024 - Engagement Check In</h2>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button class="bg-white text-primary px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100">
+                        Share reports
+                    </button>
+                    <button class="bg-accent hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center">
+                        Take action →
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation Tabs -->
+            <div class="flex items-center space-x-8 mt-6">
+                <a href="#" class="text-white border-b-2 border-white pb-2 font-medium">Summary</a>
+                <a href="#" class="text-gray-300 hover:text-white pb-2">Insight</a>
+                <a href="#" class="text-gray-300 hover:text-white pb-2">Participation</a>
+                <a href="#" class="text-gray-300 hover:text-white pb-2">Questions</a>
+                <a href="#" class="text-gray-300 hover:text-white pb-2">Heatmap</a>
+                <a href="#" class="text-gray-300 hover:text-white pb-2">Comments</a>
+            </div>
+            
+            <div class="flex justify-end mt-4">
+                <div class="flex items-center space-x-4 text-sm">
+                    <button class="flex items-center text-gray-300 hover:text-white">
+                        <i class="fas fa-cog mr-2"></i>
+                        Configure
+                    </button>
+                    <button class="flex items-center text-gray-300 hover:text-white" onclick="toggleExportMenu()">
+                        Export
+                        <i class="fas fa-chevron-down ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Dropdown Menu -->
+    <div id="exportMenu" class="hidden absolute right-4 top-32 bg-white rounded-lg shadow-lg border border-gray-200 z-50 min-w-48">
+        <div class="py-2">
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600">
+                <i class="fas fa-print text-blue-500 mr-3"></i>
+                Print
+            </a>
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-file-pdf text-gray-500 mr-3"></i>
+                Acrobat (.pdf)
+            </a>
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-file-excel text-gray-500 mr-3"></i>
+                Excel (.xls)
+            </a>
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-file-csv text-gray-500 mr-3"></i>
+                Comma separated (.csv)
+            </a>
+            <a href="#" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="fas fa-file-powerpoint text-gray-500 mr-3"></i>
+                Build PowerPoint (.ppt)
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex gap-8">
+            <!-- Left Sidebar -->
+            <div class="w-80 flex-shrink-0">
+                <div class="bg-white rounded-lg shadow-sm p-6 space-y-6">
+                    <!-- Select Report -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select report</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option>Administrator Report</option>
+                        </select>
+                    </div>
+
+                    <!-- Select Leader -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select leader</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option>Select...</option>
+                            <option>David Fitzgerald</option>
+                            <option>Anthony Wood</option>
+                            <option>Harry Capobianco</option>
+                            <option>Janice Mawer</option>
+                            <option>Nathan Cirillo</option>
+                        </select>
+                    </div>
+
+                    <!-- Participation Details -->
+                    <div class="border-t pt-4">
+                        <p class="text-sm text-gray-600">Participation rate 93%</p>
+                        <p class="text-sm text-gray-600">Responses 68 of 73</p>
+                        <p class="text-xs text-gray-500 mt-2">Filters are not available for this report.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1">
+                <!-- Summary Section -->
+                <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Engagement Score -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Engagement score</h3>
+                            <p class="text-gray-600 mb-6">Engagement is a measure of how positive people feel about their work</p>
+                            <div class="flex justify-center">
+                                <div class="relative">
+                                    <div class="w-32 h-32 border-4 border-white rounded-full flex items-center justify-center bg-white shadow-lg">
+                                        <span class="text-3xl font-bold text-primary">84%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comparison -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">How does your score compare?</h3>
+                            <p class="text-gray-600 mb-6">Typical comparisons include external benchmarks, prior surveys, or your company overall.</p>
+                            <div class="bg-gray-50 rounded-lg p-6 text-center">
+                                <p class="text-xs text-gray-500 mb-2">PREVIOUS SURVEY</p>
+                                <p class="text-2xl font-bold text-gray-900 mb-2">4% lower ↓</p>
+                                <p class="text-gray-600 mb-1">Wellbeing - March 2025</p>
+                                <p class="text-gray-900 font-medium">Score 88%</p>
+                            </div>
+                            <div class="flex justify-center mt-4 space-x-2">
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm">Comparison</button>
+                                <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm">Detail</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What you're doing well -->
+                <div class="bg-white rounded-lg shadow-sm p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">What you're doing well</h3>
+                    <p class="text-gray-600 mb-6">Celebrate success with your highest favorable scoring questions.</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <p class="text-gray-900 font-medium">We have enough autonomy to perform our jobs effectively</p>
+                                <p class="text-sm text-gray-500">Enablement</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-32 bg-gray-200 rounded-full h-3">
+                                    <div class="bg-accent h-3 rounded-full" style="width: 94%"></div>
+                                </div>
+                                <span class="text-lg font-bold text-gray-900">94</span>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <p class="text-gray-900 font-medium">The leaders at Factor1 Group demonstrate that people are important to the company's success</p>
+                                <p class="text-sm text-gray-500">Leadership</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-32 bg-gray-200 rounded-full h-3">
+                                    <div class="bg-accent h-3 rounded-full" style="width: 94%"></div>
+                                </div>
+                                <span class="text-lg font-bold text-gray-900">94</span>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <p class="text-gray-900 font-medium">I have confidence in the leadership team</p>
+                                <p class="text-sm text-gray-500">Leadership</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-32 bg-gray-200 rounded-full h-3">
+                                    <div class="bg-accent h-3 rounded-full" style="width: 93%"></div>
+                                </div>
+                                <span class="text-lg font-bold text-gray-900">93</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleExportMenu() {
+            const menu = document.getElementById('exportMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close export menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('exportMenu');
+            const exportButton = event.target.closest('button');
+            
+            if (!exportButton || !exportButton.textContent.includes('Export')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // Get survey title from URL and update page
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const title = urlParams.get('title');
+            if (title) {
+                document.title = `Report: ${title} - Culture Amp`;
+                const reportTitle = document.querySelector('h2');
+                if (reportTitle) {
+                    reportTitle.textContent = `Report: ${title}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
